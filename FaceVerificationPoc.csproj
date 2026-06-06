@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ONNX Runtime (CPU) -->
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.18.0" />
+
+    <!-- OpenCV for .NET -->
+    <PackageReference Include="OpenCvSharp4" Version="4.10.0.20240616" />
+
+    <!-- Windows native runtime -->
+    <PackageReference Include="OpenCvSharp4.runtime.win"
+                      Version="4.10.0.20240616"
+                      Condition="$([MSBuild]::IsOSPlatform('Windows'))" />
+
+    <!-- Linux native runtime (Ubuntu 20.04+, Debian 10+, RHEL 8+) -->
+    <!-- Use the slim variant if you don't need Cv2.ImShow (headless/server) -->
+    <PackageReference Include="OpenCvSharp4.official.runtime.linux-x64"
+                      Version="4.13.0.20260526"
+                      Condition="$([MSBuild]::IsOSPlatform('Linux'))" />
+  </ItemGroup>
+
+  <!-- Copy model files to output dir automatically if placed next to the .csproj -->
+  <ItemGroup>
+    <None Update="*.onnx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="test_different_1.jpeg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="test_different_2.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="test_same_person_1.jpeg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="test_same_person_2.jpeg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
